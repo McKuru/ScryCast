@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScryCast • Çerçeve Şablonları ve Düzenleyici</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/theme.css?v=12" />
+  <link rel="stylesheet" href="/static/overlay/overlay.css?v=12" />
+  <link rel="stylesheet" href="/static/frames/frames.css?v=12" />
+</head>
+<body>
+  <header class="app-topbar">
+    <div class="topbar-left">
+      <a href="/control" class="brand-title">
+        <span class="brand-diamond"></span>
+        <span>SCRYCAST • ÇERÇEVE ATÖLYESİ</span>
+      </a>
+      <div class="shortcuts-hint-pill" title="Klavye Kısayolları">
+        <span>⌨</span>
+        <span><strong>Ctrl+C/V/D</strong> • <strong>Del</strong> Sil • <strong>Ctrl+Z</strong> Geri Al • <strong>Oklar</strong> Kaydır • <strong>Ctrl+S</strong> Kaydet</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="edit-toggle-btn" type="button" class="mode-pill editing">
+        <span id="edit-icon">✎</span>
+        <span id="edit-label">Düzenleme Modu</span>
+      </button>
+      <a href="/control" class="btn btn-ghost">← Kontrol Paneli</a>
+      <a href="/settings" class="btn btn-ghost">⚙ Ayarlar</a>
+      <button id="save-frames-btn" type="button" class="btn btn-primary">
+        ✓ Kaydet ve Yayına Uygula
+      </button>
+    </div>
+  </header>
+
+  <main class="studio-layout">
+    <!-- Sol Sütun: Şablon Listesi + Hızlı Bileşen Ekleme -->
+    <aside class="studio-sidebar">
+      <div class="sidebar-box">
+        <div class="box-title">BİLEŞEN EKLE (WIDGET)</div>
+        <p class="box-hint">Tuvale eklemek istediğiniz yayın bileşenine tıklayın:</p>
+        <div class="widget-palette">
+          <button id="add-cam-box-btn" type="button" class="palette-btn">📹 Kamera Penceresi</button>
+          <button id="add-portrait-btn" type="button" class="palette-btn">🖼 Portre / Görsel</button>
+          <button id="add-hp-btn" type="button" class="palette-btn">❤ Can Barı (HP)</button>
+          <button id="add-stat-btn" type="button" class="palette-btn">🏷 Oyuncu Etiketi</button>
+          <button id="add-banner-btn" type="button" class="palette-btn">🚩 Oyuncu Bayrağı</button>
+          <button id="add-dice-btn" type="button" class="palette-btn">🎲 Zar Alanı (d20)</button>
+          <button id="add-panel-box-btn" type="button" class="palette-btn">✨ Dekoratif Panel</button>
+        </div>
+      </div>
+
+      <div class="sidebar-box grow-box">
+        <div class="box-head-row">
+          <span class="box-title">ÇERÇEVE ŞABLONLARI</span>
+          <div class="mini-btns">
+            <button id="new-tpl-btn" type="button" class="btn btn-primary btn-xs">+ Yeni</button>
+            <button id="dup-tpl-btn" type="button" class="btn btn-ghost btn-xs">Çoğalt</button>
+          </div>
+        </div>
+        <p class="box-hint">Hazırladığınız şablonları <strong>/settings &rarr; Görünümler</strong> listesinde her kameraya doğrudan atayabilirsiniz.</p>
+        <div id="templates-list" class="templates-list"></div>
+      </div>
+    </aside>
+
+    <!-- Orta Alan: 16:9 Canlı Görsel Çerçeve Tuvali -->
+    <section class="studio-stage-area">
+      <!-- Şablon Üst Araç Çubuğu -->
+      <div class="stage-toolbar">
+        <div class="tpl-name-wrap">
+          <label for="tpl-name-input">Şablon:</label>
+          <input id="tpl-name-input" type="text" placeholder="Şablon adı" />
+        </div>
+
+        <label class="matte-toggle">
+          <input id="tpl-matte-chk" type="checkbox" />
+          <span>Arka Plan</span>
+        </label>
+
+        <div class="tpl-name-wrap">
+          <select id="tpl-bg-theme" class="compact-select">
+            <option value="arcane_obsidian">✨ Yıldız Haritası &amp; Astrolab</option>
+            <option value="spell_circle">🔮 Kadim Büyü Çemberi &amp; Rünler</option>
+            <option value="eldritch_weaves">🌙 Eldritch Kaos Yıldızı &amp; Hilal</option>
+            <option value="draconic_crest">🐉 Ejderha Pulu &amp; Arma</option>
+            <option value="celestial_divine">☀ İlahi Hale &amp; Katedral Rozeti</option>
+            <option value="feywild_bloom">🍃 Feywild Ay Çemberi</option>
+            <option value="runic_grimoire">📜 Büyü Kitabı &amp; Rün Sütunları</option>
+            <option value="necrotic_abyss">💀 Gölge Mührü &amp; Ritüel</option>
+            <option value="custom_image">🖼 Özel Görsel</option>
+            <option value="solid">⬛ Düz Koyu Obsidyen</option>
+          </select>
+          <button id="upload-bg-btn" type="button" class="btn btn-ghost btn-sm" title="Bilgisayardan Arka Plan Görseli Yükle">📁 Görsel</button>
+          <input id="upload-bg-file" type="file" accept="image/*" class="hidden" />
+        </div>
+
+        <div class="tpl-name-wrap">
+          <label for="preview-accent">Önizleme:</label>
+          <select id="preview-accent" class="compact-select"></select>
+        </div>
+
+        <div id="builder-tools" class="builder-tools">
+          <button id="undo-btn" type="button" class="btn btn-ghost btn-sm" title="Geri Al (Ctrl+Z)">↶</button>
+          <button id="redo-btn" type="button" class="btn btn-ghost btn-sm" title="İleri Al (Ctrl+Y)">↷</button>
+          <button id="delete-tpl-btn" type="button" class="btn btn-danger btn-sm">Şablonu Sil</button>
+        </div>
+      </div>
+
+      <!-- 16:9 1920x1080 Önizleme & Sürükle-Bırak Tuvali -->
+      <div class="canvas-viewport">
+        <div id="stage-16x9" class="stage-16x9 edit-active" tabindex="0">
+          <div class="simulated-cam-bg">
+            <span>OBS KAMERA GÖRÜNTÜSÜ ŞEFFAF PENCERELERDEN GÖRÜNÜR</span>
+          </div>
+
+          <svg id="editor-matte-svg" class="frame-matte-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
+
+          <div id="editor-boxes" class="editor-boxes"></div>
+        </div>
+      </div>
+
+      <!-- Alt Denetçi: Seçili Bileşenin Dinamik Özellikleri -->
+      <div id="element-inspector" class="element-inspector">
+        <div id="no-selection-msg" class="no-selection-msg">
+          <span>Özelleştirmek için tuvaldeki bir kutuya tıklayın veya soldan yeni bir bileşen ekleyin.</span>
+          <button id="paste-empty-btn" type="button" class="btn btn-ghost btn-xs hidden" style="margin-left:10px;">📄 Yapıştır (Ctrl+V)</button>
+        </div>
+
+        <div id="inspector-fields" class="inspector-grid hidden">
+          <div class="field-mini">
+            <label for="el-kind">Bileşen Türü</label>
+            <select id="el-kind">
+              <option value="camera">📹 Kamera Penceresi</option>
+              <option value="portrait">🖼 Portre / Görsel</option>
+              <option value="hp_bar">❤ Can Barı (HP)</option>
+              <option value="stat_bar">🏷 Oyuncu Etiketi (Tag)</option>
+              <option value="player_banner">🚩 Oyuncu Bayrağı (Tüm Statlar)</option>
+              <option value="dice">🎲 Zar Alanı (d20)</option>
+              <option value="panel">✨ Dekoratif Panel</option>
+            </select>
+          </div>
+
+          <!-- Veri Kaynağı (Portre / Can Barı / Stat için) -->
+          <div id="wrap-data-source" class="field-mini">
+            <label for="el-data-source">Bağlı Karakter (Veri Kaynağı)</label>
+            <select id="el-data-source"></select>
+          </div>
+
+          <!-- Can Barı Yönelimi (Yatay / Dikey) -->
+          <div id="wrap-orientation" class="field-mini hidden">
+            <label for="el-orientation">Can Barı Yönü</label>
+            <select id="el-orientation">
+              <option value="horizontal">↔ Yatay (Horizontal)</option>
+              <option value="vertical">↕ Dikey (Vertical)</option>
+            </select>
+          </div>
+
+          <!-- Portre Şekli -->
+          <div id="wrap-shape" class="field-mini hidden">
+            <label for="el-shape">Portre Şekli</label>
+            <select id="el-shape">
+              <option value="rect">Dikdörtgen</option>
+              <option value="arch">Kemerli (Gotik)</option>
+              <option value="circle">Yuvarlak Token</option>
+            </select>
+          </div>
+
+          <!-- Zar Boşta Modu -->
+          <div id="wrap-dice-idle" class="field-mini hidden">
+            <label for="el-dice-idle">Zar Boştayken</label>
+            <select id="el-dice-idle">
+              <option value="dim">Sönük Mühür Olarak Dur</option>
+              <option value="hidden">Zar Atılana Kadar Gizle</option>
+            </select>
+          </div>
+
+          <!-- Çerçeve Stili -->
+          <div id="wrap-style" class="field-mini">
+            <label for="el-style">Çerçeve Stili</label>
+            <select id="el-style">
+              <option value="ornate">Klasik Altın Köşeli</option>
+              <option value="double">Çift Çizgi Pirinç</option>
+              <option value="thin">İnce Minimal</option>
+              <option value="accent">Karakter Rengi (Accent)</option>
+            </select>
+          </div>
+
+          <!-- Başlık Yazısı (Kamera & Panel için) -->
+          <div id="wrap-label" class="field-mini">
+            <label for="el-label">Başlık Yazısı</label>
+            <input id="el-label" type="text" placeholder="Opsiyonel başlık" />
+          </div>
+
+          <div class="dims-group">
+            <div class="field-mini">
+              <label for="el-w">Genişlik %</label>
+              <input id="el-w" type="number" step="0.5" min="2" max="100" />
+            </div>
+            <div class="field-mini">
+              <label for="el-h">Yükseklik %</label>
+              <input id="el-h" type="number" step="0.5" min="2" max="100" />
+            </div>
+          </div>
+
+          <div class="inspector-actions">
+            <button id="copy-el-btn" type="button" class="btn btn-ghost btn-xs" title="Kopyala (Ctrl+C)">📋</button>
+            <button id="paste-el-btn" type="button" class="btn btn-ghost btn-xs" title="Yapıştır (Ctrl+V)">📄</button>
+            <button id="center-el-btn" type="button" class="btn btn-ghost btn-xs">Ortala</button>
+            <button id="delete-el-btn" type="button" class="btn btn-danger btn-xs">Sil (Del)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Şablon Silme Onay Uyarı Modalı -->
+  <div id="delete-confirm-backdrop" class="confirm-backdrop hidden">
+    <div class="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="confirm-title" id="confirm-title">⚠ Şablonu Silmek İstiyor Musunuz?</div>
+      <p id="confirm-desc" class="confirm-desc"></p>
+      <div id="confirm-usage-warn" class="confirm-usage-warn hidden"></div>
+      <div class="confirm-actions">
+        <button id="cancel-del-tpl-btn" type="button" class="btn btn-ghost">Vazgeç (Esc)</button>
+        <button id="confirm-del-tpl-btn" type="button" class="btn btn-danger">Evet, Şablonu Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="/static/js/backdrop.js?v=11"></script>
+  <script src="/static/frames/frames.js?v=11"></script>
+</body>
+</html>

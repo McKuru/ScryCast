@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Minimalist DnD Ortak Tema Sistemi (Obsidyen & Eskitilmiş Pirinç/Altın)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-deep: #0b0c10;
+  --bg-obsidian: rgba(15, 16, 22, 0.85);
+  --bg-obsidian-solid: #11131a;
+  --bg-panel: rgba(20, 22, 30, 0.92);
+  --bg-elevated: rgba(28, 31, 42, 0.95);
+
+  --gold: #C8A96A;
+  --gold-bright: #E5C887;
+  --gold-dim: rgba(200, 169, 106, 0.35);
+  --gold-subtle: rgba(200, 169, 106, 0.16);
+  --gold-glow: rgba(200, 169, 106, 0.28);
+
+  --text-primary: #F2EEE7;
+  --text-secondary: #B9B2A3;
+  --text-muted: #7D786D;
+
+  --crimson: #B83B3B;
+  --crimson-bright: #DC5353;
+  --crimson-glow: rgba(184, 59, 59, 0.35);
+
+  --emerald: #4E9F6E;
+  --emerald-bright: #68C18B;
+
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --ease-out-Quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Ortak Üst Navigasyon / Durum Çubuğu (/control ve /settings için) */
+.app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: rgba(12, 13, 18, 0.95);
+  border-bottom: 1px solid var(--gold-dim);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-diamond {
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px var(--gold-glow);
+  flex-shrink: 0;
+}
+
+/* Durum Rozetleri */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.status-pill.ok .status-dot {
+  background: var(--emerald-bright);
+  box-shadow: 0 0 8px rgba(104, 193, 139, 0.65);
+}
+
+.status-pill.warn .status-dot {
+  background: #D99B43;
+  box-shadow: 0 0 8px rgba(217, 155, 67, 0.5);
+}
+
+.status-pill.err .status-dot {
+  background: var(--crimson-bright);
+}
+
+/* Genel Buton Stilleri */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-dim);
+  background: rgba(200, 169, 106, 0.08);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s ease;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.btn:hover {
+  background: rgba(200, 169, 106, 0.18);
+  border-color: var(--gold);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, rgba(200, 169, 106, 0.28), rgba(200, 169, 106, 0.14));
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, rgba(200, 169, 106, 0.4), rgba(200, 169, 106, 0.22));
+}
+
+.btn-danger {
+  border-color: rgba(184, 59, 59, 0.5);
+  background: rgba(184, 59, 59, 0.12);
+  color: #F09898;
+}
+
+.btn-danger:hover {
+  background: rgba(184, 59, 59, 0.24);
+  border-color: var(--crimson-bright);
+}
+
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold-dim);
+  color: var(--text-primary);
+}
+
+/* Bildirim Toast */
+.toast-stack {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast-item {
+  padding: 10px 15px;
+  background: rgba(15, 16, 22, 0.94);
+  border: 1px solid var(--gold);
+  border-left-width: 3px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.83rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  animation: toastIn 0.28s var(--ease-out-Quint) forwards;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

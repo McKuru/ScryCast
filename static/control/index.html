@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ScryCast — Kontrol Paneli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/theme.css?v=12" />
+  <link rel="stylesheet" href="/static/control/control.css?v=12" />
+</head>
+<body>
+  <div class="ctrl-shell">
+    <!-- Üst Bilgi Çubuğu -->
+    <header class="ctrl-header">
+      <div class="header-left">
+        <div class="brand-mark" aria-hidden="true">❖</div>
+        <div class="brand-text">
+          <h1>ScryCast</h1>
+          <span class="brand-sub">Kontrol Paneli</span>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <span id="pill-ws" class="status-pill is-warn">WS: Bağlanıyor</span>
+        <span id="pill-obs" class="status-pill is-warn">OBS: —</span>
+        <span id="pill-active" class="status-pill is-accent">Aktif: —</span>
+        <div class="sfx-pill" title="Overlay Ses Efektleri (SFX)">
+          <button type="button" id="btn-sfx-toggle" class="sfx-btn">🔊 SFX</button>
+          <input type="range" id="rng-sfx-vol" min="0" max="100" value="65" aria-label="SFX Ses Seviyesi" />
+        </div>
+      </div>
+
+      <nav class="header-nav">
+        <a href="/frames" class="nav-btn">🖼️ Çerçeveler</a>
+        <a href="/settings" class="nav-btn">⚙ Ayarlar</a>
+        <a href="/overlay" target="_blank" class="nav-btn nav-btn-ghost">Overlay ↗</a>
+      </nav>
+    </header>
+
+    <!-- 3 Sütunlu Ana Liste Düzeni -->
+    <main class="ctrl-grid">
+      <!-- SÜTUN 1: GÖRÜNÜMLER (KAMERALAR) -->
+      <section class="ctrl-col" id="col-views">
+        <div class="col-head">
+          <div>
+            <h2>🎥 Görünümler</h2>
+            <span class="col-sub">Tek dokunuşla sahne ve çerçeve geçişi</span>
+          </div>
+          <a href="/settings#sec-views" class="btn-mini">+ Düzenle</a>
+        </div>
+        <div id="views-list" class="col-scroll views-list"></div>
+      </section>
+
+      <!-- SÜTUN 2: PARTİ & CAN YÖNETİMİ -->
+      <section class="ctrl-col" id="col-party">
+        <div class="col-head">
+          <div>
+            <h2>🛡️ Parti &amp; Can</h2>
+            <span class="col-sub">Karakter odağı, tekli/AoE hasar, durum ve ölüm kurtarma</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="btn-long-rest" class="btn-mini" title="Tüm partiyi tam cana doldur ve durumları temizle">🌙 Long Rest</button>
+            <a href="/settings#sec-characters" class="btn-mini">+ Oyuncu</a>
+          </div>
+        </div>
+
+        <!-- Toplu / AoE Atak Barı -->
+        <div class="aoe-bar">
+          <div class="aoe-top">
+            <span class="aoe-title">⚔️ AoE / Toplu Hedef: <strong id="aoe-count">0 seçili</strong></span>
+            <div class="aoe-sel-btns">
+              <button type="button" id="btn-aoe-all" class="btn-mini">Tümü</button>
+              <button type="button" id="btn-aoe-clear" class="btn-mini">Temizle</button>
+            </div>
+          </div>
+          <div class="aoe-actions">
+            <input type="number" id="inp-aoe-amt" class="hp-custom-inp" min="1" max="999" value="16" aria-label="AoE miktar" />
+            <button type="button" id="btn-aoe-dmg" class="hp-btn hp-btn-dmg">🔥 Tam Hasar</button>
+            <button type="button" id="btn-aoe-half" class="hp-btn hp-btn-dmg">🛡️ Yarı (½)</button>
+            <button type="button" id="btn-aoe-heal" class="hp-btn hp-btn-heal">✨ Toplu İyileş</button>
+          </div>
+        </div>
+
+        <div id="party-list" class="col-scroll party-list"></div>
+      </section>
+
+      <!-- SÜTUN 3: ZAR + NPC + KLİP -->
+      <section class="ctrl-col ctrl-col-right" id="col-tools">
+        <!-- Zar Paneli (d20 + Affinity) -->
+        <div class="tool-card dice-card">
+          <div class="tool-head">
+            <h2>🎲 Zar At <span class="muted-tag">d20 + Affinity</span></h2>
+            <label class="instant-toggle" title="Açıkken sayıya dokunur dokunmaz mevcut Affinity ile zar atar">
+              <input type="checkbox" id="chk-instant-roll" />
+              <span>1-Tık At</span>
+            </label>
+          </div>
+
+          <div id="dice-numpad" class="dice-numpad" aria-label="d20 doğal zar seçimi"></div>
+
+          <div class="affinity-row">
+            <div class="affinity-box">
+              <span class="affinity-lbl">Affinity</span>
+              <button type="button" class="aff-step" id="btn-aff-minus">−</button>
+              <input type="number" id="inp-affinity" value="0" min="-20" max="30" step="1" />
+              <button type="button" class="aff-step" id="btn-aff-plus">+</button>
+              <button type="button" class="aff-reset" id="btn-aff-zero" title="Sıfırla">0</button>
+            </div>
+            <button type="button" class="btn-roll-primary" id="btn-roll-fire">
+              🎲 Zar At <span id="roll-preview-badge">20</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- NPC Kütüphanesi -->
+        <div class="tool-card npc-card">
+          <div class="tool-head">
+            <h2>🎭 NPC Kütüphanesi</h2>
+            <button type="button" class="btn-mini btn-mini-danger" id="btn-npc-hide">NPC Gizle</button>
+          </div>
+
+          <!-- Tek Satırlık Anlık NPC -->
+          <div class="instant-npc-row">
+            <input type="text" id="inp-instant-npc" placeholder="Anlık NPC veya Mekan adı..." />
+            <button type="button" class="btn-mini btn-mini-gold" id="btn-instant-npc-show">Göster</button>
+          </div>
+
+          <!-- Arama -->
+          <div class="npc-search-row">
+            <input type="search" id="inp-npc-search" placeholder="Kayıtlı NPC ara..." />
+          </div>
+
+          <!-- Kayıtlı NPC Listesi -->
+          <div id="npc-list" class="npc-list"></div>
+        </div>
+
+        <!-- Manuel Klip İşaretleyici -->
+        <div class="tool-card clip-card">
+          <div class="clip-row">
+            <input type="text" id="inp-clip-note" placeholder="Klip notu (opsiyonel)..." />
+            <button type="button" class="btn-clip" id="btn-manual-clip">📌 Klip İşaretle</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bildirim Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/control/control.js?v=12"></script>
+</body>
+</html>

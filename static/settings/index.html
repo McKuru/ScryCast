@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScryCast — Ayarlar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/theme.css?v=10" />
+  <link rel="stylesheet" href="/static/settings/settings.css?v=10" />
+</head>
+<body>
+  <header class="set-header">
+    <div class="header-left">
+      <div class="brand-mark">❖</div>
+      <div>
+        <h1>ScryCast — Ayarlar</h1>
+        <span class="brand-sub">Görünümler, Parti, NPC Kütüphanesi ve OBS Bağlantısı</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a href="/control" class="nav-btn">🎛 Kontrol Paneli</a>
+      <a href="/frames" class="nav-btn">🖼️ Çerçeveler</a>
+      <a href="/overlay" target="_blank" class="nav-btn nav-btn-ghost">Overlay ↗</a>
+      <button type="button" id="btn-save-all" class="btn-save">💾 Kaydet</button>
+    </div>
+  </header>
+
+  <main class="set-container">
+    <!-- 1. OBS BAĞLANTI & AĞ -->
+    <section class="set-card" id="sec-obs">
+      <div class="sec-head">
+        <div>
+          <h2>🔌 OBS WebSocket ve Otomatik Kurulum</h2>
+          <p class="sec-desc">OBS Studio &gt; Tools &gt; WebSocket Server Settings bilgilerinizi girin. Sahneler OBS'ten otomatik çekilir.</p>
+        </div>
+        <span id="obs-status-badge" class="badge">Kontrol edilmedi</span>
+      </div>
+
+      <div class="form-grid-4">
+        <label class="field">
+          <span>OBS Host</span>
+          <input type="text" id="obs-host" placeholder="127.0.0.1" />
+        </label>
+        <label class="field">
+          <span>Port</span>
+          <input type="number" id="obs-port" placeholder="4455" />
+        </label>
+        <label class="field">
+          <span>Şifre</span>
+          <input type="password" id="obs-password" placeholder="(Şifresizse boş bırakın)" />
+        </label>
+        <label class="field">
+          <span>Harita Modu Kart Köşesi</span>
+          <select id="overlay-map-corner">
+            <option value="top-left">Sol Üst</option>
+            <option value="top-right">Sağ Üst</option>
+            <option value="bottom-left">Sol Alt</option>
+            <option value="bottom-right">Sağ Alt</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="obs-toolbar">
+        <button type="button" id="btn-obs-test" class="btn-outline">🔍 Bağlantıyı Test Et</button>
+        <button type="button" id="btn-obs-inspect" class="btn-outline">🔄 OBS Sahnelerini Çek</button>
+        <button type="button" id="btn-obs-autosetup" class="btn-gold">⚡ OBS Sahnelerini ve Overlay'i Otomatik Kur</button>
+        <label class="inline-check">
+          <input type="checkbox" id="obs-return-wide" />
+          <span>Kart gizlenince Genel Kameraya dön</span>
+        </label>
+      </div>
+
+      <div id="obs-feedback" class="feedback-box" hidden></div>
+
+      <div class="lan-box" id="lan-box">
+        <span class="lan-title">📡 Yerel Ağ (Telefon / Tablet) Bağlantısı:</span>
+        <div id="lan-links" class="lan-links">Yükleniyor...</div>
+      </div>
+    </section>
+
+    <!-- 2. GÖRÜNÜMLER (KAMERALAR) -->
+    <section class="set-card" id="sec-views">
+      <div class="sec-head">
+        <div>
+          <h2>🎥 Görünümler (Kameralar)</h2>
+          <p class="sec-desc">Her görünüm için kategori, OBS sahnesi ve kullanılacak çerçeve şablonunu doğrudan seçin.</p>
+        </div>
+        <button type="button" id="btn-add-view" class="btn-gold">+ Görünüm Ekle</button>
+      </div>
+
+      <div id="views-editor-list" class="entity-list"></div>
+    </section>
+
+    <!-- 3. OYUNCULAR (PARTİ) -->
+    <section class="set-card" id="sec-characters">
+      <div class="sec-head">
+        <div>
+          <h2>🛡️ Oyuncular (Parti)</h2>
+          <p class="sec-desc">Oyuncu portreleri, can (HP), zırh sınıfı (AC) ve temel karakter istatistikleri.</p>
+        </div>
+        <button type="button" id="btn-add-char" class="btn-gold">+ Oyuncu Ekle</button>
+      </div>
+
+      <div id="chars-editor-list" class="entity-list"></div>
+    </section>
+
+    <!-- 4. NPC KÜTÜPHANESİ -->
+    <section class="set-card" id="sec-npcs">
+      <div class="sec-head">
+        <div>
+          <h2>🎭 NPC Kütüphanesi</h2>
+          <p class="sec-desc">NPC seçildiğinde sistemde tanımlı bir "NPC / DM" görünümü varsa otomatik ona geçer; yoksa mevcut kamerada gösterir.</p>
+        </div>
+        <button type="button" id="btn-add-npc" class="btn-gold">+ NPC Ekle</button>
+      </div>
+
+      <div id="npcs-editor-list" class="entity-list"></div>
+    </section>
+
+    <!-- 5. KLİP KAYITLARI -->
+    <section class="set-card" id="sec-clips">
+      <div class="sec-head">
+        <div>
+          <h2>📌 Klip Zaman Damgaları (clips_log.txt)</h2>
+          <p class="sec-desc">NAT 20, NAT 1 ve Manuel Klip işaretleri burada listelenir.</p>
+        </div>
+        <div class="sec-actions">
+          <button type="button" id="btn-clips-refresh" class="btn-outline">🔄 Yenile</button>
+          <button type="button" id="btn-clips-clear" class="btn-danger">🗑️ Temizle</button>
+        </div>
+      </div>
+      <pre id="clips-viewer" class="clips-viewer">Yükleniyor...</pre>
+    </section>
+  </main>
+
+  <!-- OBS Sahneleri ve Filtreleri için Otomatik Tamamlama -->
+  <datalist id="obs-scenes-datalist"></datalist>
+  <datalist id="obs-filters-datalist"></datalist>
+
+  <!-- Gizli Dosya Yükleme Inputu (Portreler için) -->
+  <input type="file" id="hidden-portrait-input" accept="image/*" hidden />
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/settings/settings.js?v=12"></script>
+</body>
+</html>

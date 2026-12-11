@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScryCast • OBS Overlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/theme.css?v=13" />
+  <link rel="stylesheet" href="/static/overlay/overlay.css?v=13" />
+</head>
+<body>
+  <!-- Dinamik Kamera Çerçeve Şeması Katmanı (Genel Kamera / Oyuncu Kamerası / Özel Şablonlar) -->
+  <div id="frame-layer" class="frame-layer" aria-hidden="true">
+    <svg id="frame-matte-svg" class="frame-matte-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
+    <div id="frame-boxes" class="frame-boxes"></div>
+  </div>
+
+  <!-- Üst Orta Zar Bildirimi (Aktif şablonda Zar Widget'ı yoksa yedek olarak çalışır) -->
+  <div id="dice-banner" class="dice-banner" aria-live="polite">
+    <div class="dice-plaque">
+      <div class="dice-emblem">
+        <svg viewBox="0 0 64 64" class="d20-svg" aria-hidden="true">
+          <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" class="d20-outer" />
+          <polygon points="32,12 50,42 14,42" class="d20-inner" />
+          <line x1="32" y1="4" x2="32" y2="12" class="d20-strut" />
+          <line x1="58" y1="19" x2="50" y2="42" class="d20-strut" />
+          <line x1="6" y1="19" x2="14" y2="42" class="d20-strut" />
+          <line x1="50" y1="42" x2="32" y2="60" class="d20-strut" />
+          <line x1="14" y1="42" x2="32" y2="60" class="d20-strut" />
+          <line x1="6" y1="19" x2="58" y2="19" class="d20-strut-faint" />
+        </svg>
+        <span id="dice-number" class="dice-number">20</span>
+        <span id="dice-affinity-fly" class="dice-affinity-fly"></span>
+      </div>
+      <div class="dice-copy">
+        <div id="dice-title" class="dice-title">CRITICAL HIT</div>
+        <div id="dice-subtitle" class="dice-subtitle">NAT 20</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spotlight & Death Saves Ana Konteyner (Harita Modunda Üst Köşeye Kayar) -->
+  <div id="spotlight-dock" class="spotlight-dock">
+    <!-- Ölüm Kurtarma (Death Saves) Sayacı -->
+    <div id="death-saves-card" class="death-saves-card" aria-hidden="true">
+      <div class="ds-header">
+        <span class="ds-title">ÖLÜM KURTARMA</span>
+        <span id="ds-char-name" class="ds-char-name">Kaelen</span>
+        <span id="ds-badge" class="ds-status-badge"></span>
+      </div>
+      <div class="ds-tracks">
+        <div class="ds-group">
+          <span class="ds-label">BAŞARI</span>
+          <div id="ds-success-pips" class="ds-pips success">
+            <span class="pip"></span>
+            <span class="pip"></span>
+            <span class="pip"></span>
+          </div>
+        </div>
+        <div class="ds-divider"></div>
+        <div class="ds-group">
+          <span class="ds-label">BAŞARISIZ</span>
+          <div id="ds-failure-pips" class="ds-pips failure">
+            <span class="pip"></span>
+            <span class="pip"></span>
+            <span class="pip"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Karakter veya NPC Spotlight Kartı -->
+    <div id="entity-card" class="entity-card" aria-hidden="true">
+      <div class="card-accent-bar"></div>
+      <div class="card-ambient-tint"></div>
+      <span class="corner-ornament tl"></span>
+      <span class="corner-ornament br"></span>
+
+      <div class="card-sigil">
+        <span class="sigil-diamond"></span>
+      </div>
+
+      <div id="card-body" class="card-body">
+        <div class="card-header-row">
+          <span id="card-name" class="card-name">Kaelen</span>
+          <span id="card-tag" class="card-tag"></span>
+        </div>
+        <div id="card-meta" class="card-meta">
+          <span id="card-subtitle" class="card-subtitle">Paladin • İntikam Yemini</span>
+          <span id="card-sep" class="card-sep">•</span>
+          <span id="card-player" class="card-player">Mert</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/backdrop.js?v=12"></script>
+  <script src="/static/js/sfx.js?v=12"></script>
+  <script src="/static/overlay/overlay.js?v=13"></script>
+</body>
+</html>

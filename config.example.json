@@ -1,0 +1,163 @@
+{
+  "obs": {
+    "host": "127.0.0.1",
+    "port": 4455,
+    "password": "",
+    "return_to_wide_on_unfocus": true,
+    "wide_scene": "Table Scene",
+    "wide_filter": ""
+  },
+  "overlay": {
+    "map_mode_corner": "top-right",
+    "sfx_enabled": true,
+    "sfx_volume": 0.65
+  },
+  "views": [
+    {
+      "id": "view_table",
+      "name": "Table Wide",
+      "category": "general",
+      "obs_scene": "Table Scene",
+      "trigger_type": "scene",
+      "obs_target": "",
+      "frame_template_id": "tpl_general_cinema",
+      "character_id": "",
+      "accent_color": "#C8A96A"
+    },
+    {
+      "id": "view_player_1",
+      "name": "Player Camera 1",
+      "category": "player",
+      "obs_scene": "Player Cam 1",
+      "trigger_type": "scene",
+      "obs_target": "",
+      "frame_template_id": "tpl_player_spotlight",
+      "character_id": "char_kaelen",
+      "accent_color": "#D4AF37"
+    },
+    {
+      "id": "view_map",
+      "name": "Battlemap",
+      "category": "map",
+      "obs_scene": "Map Scene",
+      "trigger_type": "scene",
+      "obs_target": "",
+      "frame_template_id": "tpl_none",
+      "character_id": "",
+      "accent_color": "#4CAF78"
+    },
+    {
+      "id": "view_dm",
+      "name": "DM / NPC View",
+      "category": "npc_dm",
+      "obs_scene": "DM Scene",
+      "trigger_type": "scene",
+      "obs_target": "",
+      "frame_template_id": "tpl_player_spotlight",
+      "character_id": "",
+      "accent_color": "#A569BD"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char_kaelen",
+      "name": "Kaelen Vance",
+      "class_name": "Paladin",
+      "race": "Human",
+      "level": 5,
+      "player_name": "Player 1",
+      "accent_color": "#D4AF37",
+      "portrait_url": "",
+      "hp_max": 44,
+      "hp_current": 44,
+      "hp_temp": 0,
+      "ac": 18,
+      "passive_perception": 12,
+      "initiative_bonus": 1,
+      "conditions": [],
+      "stats": { "str": 16, "dex": 12, "con": 14, "int": 10, "wis": 12, "cha": 16 }
+    },
+    {
+      "id": "char_lyra",
+      "name": "Lyra Nightbreeze",
+      "class_name": "Rogue",
+      "race": "Half-Elf",
+      "level": 5,
+      "player_name": "Player 2",
+      "accent_color": "#5B8DEF",
+      "portrait_url": "",
+      "hp_max": 33,
+      "hp_current": 33,
+      "hp_temp": 0,
+      "ac": 15,
+      "passive_perception": 16,
+      "initiative_bonus": 4,
+      "conditions": [],
+      "stats": { "str": 10, "dex": 18, "con": 12, "int": 14, "wis": 14, "cha": 14 }
+    },
+    {
+      "id": "char_thorne",
+      "name": "Thorne Ironbark",
+      "class_name": "Druid",
+      "race": "Firbolg",
+      "level": 5,
+      "player_name": "Player 3",
+      "accent_color": "#4CAF78",
+      "portrait_url": "",
+      "hp_max": 38,
+      "hp_current": 38,
+      "hp_temp": 0,
+      "ac": 14,
+      "passive_perception": 17,
+      "initiative_bonus": 1,
+      "conditions": [],
+      "stats": { "str": 12, "dex": 12, "con": 14, "int": 11, "wis": 18, "cha": 10 }
+    },
+    {
+      "id": "char_vaelis",
+      "name": "Vaelis Emberheart",
+      "class_name": "Sorcerer",
+      "race": "Tiefling",
+      "level": 5,
+      "player_name": "Player 4",
+      "accent_color": "#D9534F",
+      "portrait_url": "",
+      "hp_max": 28,
+      "hp_current": 28,
+      "hp_temp": 0,
+      "ac": 13,
+      "passive_perception": 11,
+      "initiative_bonus": 2,
+      "conditions": [],
+      "stats": { "str": 8, "dex": 14, "con": 13, "int": 12, "wis": 10, "cha": 18 }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_innkeeper",
+      "name": "Bramwell Oak",
+      "title": "Tavern Keeper",
+      "accent_color": "#C8A96A",
+      "portrait_url": "",
+      "hp_max": 18,
+      "hp_current": 18,
+      "hp_temp": 0,
+      "ac": 11,
+      "hp_visibility": "hidden",
+      "dm_note": "Knows about the hidden cellar door."
+    },
+    {
+      "id": "npc_boss",
+      "name": "Malakor the Undying",
+      "title": "Arch-Lich",
+      "accent_color": "#9B59B6",
+      "portrait_url": "",
+      "hp_max": 135,
+      "hp_current": 135,
+      "hp_temp": 0,
+      "ac": 17,
+      "hp_visibility": "bar",
+      "dm_note": "Immune to poison; vulnerable to radiant."
+    }
+  ]
+}
